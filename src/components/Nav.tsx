@@ -8,6 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const ITEMS = [
   { href: "/", label: "Ana sayfa", short: "Ana", icon: "⌂" },
   { href: "/vocab/", label: "Kelime", short: "Kelime", icon: "Aa" },
+  { href: "/words/", label: "En çok kullanılan kelimeler", short: "Sözlük", icon: "≣" },
   { href: "/grammar/", label: "Gramer", short: "Gramer", icon: "§" },
   { href: "/phrases/", label: "Kalıplar", short: "Kalıp", icon: "❝" },
   { href: "/common/", label: "En sık kalıplar", short: "Sık", icon: "★" },
@@ -57,15 +58,15 @@ export function Nav() {
         <ThemeToggle />
       </aside>
 
-      {/* Mobil: alt menü (Ayarlar hariç; ona ana sayfadan ulaşılır) */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-white/95 backdrop-blur md:hidden dark:border-stone-800 dark:bg-stone-900/95">
+      {/* Mobil: alt menü (Ayarlar hariç; ona ana sayfadan ulaşılır). Sığmazsa yatay kaydırılır. */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 flex overflow-x-auto border-t border-stone-200 bg-white/95 backdrop-blur md:hidden dark:border-stone-800 dark:bg-stone-900/95">
         {ITEMS.slice(0, -1).map((it) => {
           const active = isActive(pathname, it.href);
           return (
             <Link
               key={it.href}
               href={it.href}
-              className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] ${
+              className={`flex min-w-14 flex-1 shrink-0 flex-col items-center gap-0.5 py-2 text-[11px] ${
                 active ? "font-semibold text-accent-700 dark:text-accent-300" : "text-stone-500"
               }`}
             >
