@@ -9,6 +9,7 @@
 |---|---|
 | **Ana sayfa** | Günlük görevler (kelime tekrarı, gramer, okuma, yazma), seri (streak), son 7 günün grafiği, en sık yaptığın hatalar |
 | **Kelime** | 7 günlük plandaki 210 kelime + en sık kullanılan 100 kelime (A2+/B1: fiil, isim, sıfat, zarf/bağlaç) + kendi eklediklerin. SM-2 aralıklı tekrar; 3 kart türü (EN→TR, TR→EN yazarak, boşluk doldurma), sesli telaffuz, harf harf fark gösterimi |
+| **En çok kullanılan kelimeler** | **Sözlük:** günlük hayatta en sık kullanılan 539 kelime ve Türkçeleri; isim, fiil, sıfat, zarf, zamir, belirteç/sayı, edat, bağlaç diye ayrılmış, her türde basitten zora sıralı. Arama (Türkçe karaktersiz de çalışır: "kopek" → köpek), tür ve seviye filtresi, telaffuz, tek tıkla kelime destesine ekleme. **Defterim:** çizgili kâğıt görünümlü serbest not sayfaları; **Siyah** / **Kırmızı** kalem (Alt+1 / Alt+2), seçili yazıyı boyama, otomatik kayıt, birden çok sayfa |
 | **Gramer** | 10 konu × 22 alıştırma (çeviri, boşluk doldurma, hatayı düzelt, kelime sıralama). Cevabın kelime kelime karşılaştırılır; konu ilerlemesi ve hatalarına göre odaklı tekrar |
 | **Okuma** | Bilgisayar mühendisliği konulu 14 makale (A2+ → B1+; işletim sistemi, ağ, veritabanı, bulut, algoritma, derleyici, şifreleme, Docker…). Zor kelimeye tıkla → anlamı + desteye ekle. Sorulara kendi cümlenle cevap ver, örnek cevapla karşılaştır, kopyala-yapıştır uyarısı |
 | **Kalıplar** | 12 kategoride ~200 kalıplaşmış ifade (sohbet, fikir belirtme, toplantı, e-posta, iş görüşmesi, teknik konuşma, phrasal verb, deyim…). Türkçesini gör → İngilizcesini yaz; zorlandıkların daha sık gelir, 2 kez üst üste doğru = öğrenildi. İfadeyi kelime destesine ekleyebilirsin |
@@ -51,6 +52,7 @@ src/
 ├─ app/                 Sayfalar (Next.js App Router, static export)
 │  ├─ page.tsx          Ana sayfa
 │  ├─ vocab/            Kelime listesi + /vocab/study çalışma oturumu
+│  ├─ words/            Sözlük + /words/notes Defterim
 │  ├─ grammar/          Konu listesi + /grammar/[topic]
 │  ├─ phrases/          Kalıplar + /phrases/practice alıştırması
 │  ├─ common/           En sık kalıplar + /common/practice alıştırması
@@ -62,6 +64,7 @@ src/
 ├─ content/             TÜM içerik — kod bilmeden düzenlenebilir
 │  ├─ vocab/day1..7.ts  Kelimeler (PDF'teki 7 günlük plan)
 │  ├─ vocab/core-*.ts   Sık kullanılan 100 kelime (4 grup)
+│  ├─ dictionary/*.ts   Sözlük: en çok kullanılan kelimeler (tür başına bir dosya)
 │  ├─ phrases/*.ts      Kalıplaşmış ifadeler (kategori başına bir dosya)
 │  ├─ common/*.ts       Sık kelimeler (get, make…) ve kalıpları, karıştırılan gruplar
 │  ├─ grammar/*.ts      Gramer konuları ve alıştırmalar
@@ -89,6 +92,15 @@ Bütün içerik `src/content/` altında düz TypeScript dosyalarıdır. Ekledikt
 { id: "d1-schedule", word: "schedule", tr: "program, takvim", pos: "noun", example: "My schedule is very busy this week." },
 ```
 `id` benzersiz olmalı. Yeni seed kelimeler uygulama açılınca otomatik veritabanına eklenir; mevcut ilerleme silinmez.
+
+### Sözlük kelimesi
+`src/content/dictionary/` altında türün dosyasını aç (`nouns.ts`, `verbs.ts`…) ve doğru seviyenin listesine ekle (1 = basit, 2 = orta, 3 = zor):
+
+```ts
+["schedule", "program, takvim"],
+```
+
+Aynı kelime aynı türde iki kez olamaz (test kontrol eder); farklı türlerde olabilir (work: isim ve fiil).
 
 ### Gramer alıştırması
 İlgili konu dosyasına (`src/content/grammar/present-simple.ts` vb.) bir satır ekle:
@@ -157,7 +169,7 @@ u("take a break", "mola vermek", "Let's {take} a break.", { alsoOk: ["have"], an
 ## Teknik notlar
 
 - **Next.js 16 (App Router) + TypeScript + Tailwind CSS 4**, `output: "export"` ile tamamen statik.
-- **Dexie (IndexedDB)**: `words`, `activity`, `mistakes`, `writings`, `readingAnswers`, `phraseProgress`, `settings` tabloları.
+- **Dexie (IndexedDB)**: `words`, `activity`, `mistakes`, `writings`, `readingAnswers`, `phraseProgress`, `notes` (Defterim), `settings` tabloları. Defter notları da JSON yedeğine dahildir.
 - **SM-2**: Tekrar Et = 1, Zor = 3, İyi = 4, Kolay = 5. Bilinemeyen kart 10 dakika sonra aynı oturumda tekrar gelir.
 - **Kural motoru**: cümle cümle regex + koşul fonksiyonları. Mükemmel değildir; amaç *benim* tipik hatalarımı yakalamak. Emin olmadığın yerde "Claude'a sor".
 - **Telaffuz**: tarayıcının Web Speech API'si (ücretsiz, çevrimdışı çalışabilir).
