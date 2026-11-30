@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/vocab/", label: "Kelime", short: "Kelime", icon: "Aa" },
   { href: "/grammar/", label: "Gramer", short: "Gramer", icon: "§" },
   { href: "/phrases/", label: "Kalıplar", short: "Kalıp", icon: "❝" },
+  { href: "/common/", label: "En sık kalıplar", short: "Sık", icon: "★" },
   { href: "/reading/", label: "Okuma", short: "Okuma", icon: "❡" },
   { href: "/writing/", label: "Yazma", short: "Yazma", icon: "✎" },
   { href: "/mistakes/", label: "Hata defteri", short: "Hatalar", icon: "!" },
