@@ -12,6 +12,7 @@
 | **Gramer** | 10 konu × 22 alıştırma (çeviri, boşluk doldurma, hatayı düzelt, kelime sıralama). Cevabın kelime kelime karşılaştırılır; konu ilerlemesi ve hatalarına göre odaklı tekrar |
 | **Okuma** | Bilgisayar mühendisliği konulu 14 makale (A2+ → B1+; işletim sistemi, ağ, veritabanı, bulut, algoritma, derleyici, şifreleme, Docker…). Zor kelimeye tıkla → anlamı + desteye ekle. Sorulara kendi cümlenle cevap ver, örnek cevapla karşılaştır, kopyala-yapıştır uyarısı |
 | **Kalıplar** | 12 kategoride ~200 kalıplaşmış ifade (sohbet, fikir belirtme, toplantı, e-posta, iş görüşmesi, teknik konuşma, phrasal verb, deyim…). Türkçesini gör → İngilizcesini yaz; zorlandıkların daha sık gelir, 2 kez üst üste doğru = öğrenildi. İfadeyi kelime destesine ekleyebilirsin |
+| **En sık kalıplar** | get, make, take, do, have, go, come, give, put, keep, look, turn, bring, run, let, say, tell: basit ama her cümlede geçen 17 kelime ve en çok kullanıldıkları ~145 kalıp. Üç soru türü: **Hangisi?** (make mi do mu?), **Doğru biçim** (got, taking, done…), **Çeviri** (TR → EN). Kelime kelime ya da sık karıştırılan gruplar (make/do, say/tell, take/have/get…) hâlinde çalışılır |
 | **Yazma** | "Bugün neler yaptın?" günlüğü (3–5 cümle), "Kendi cümleni kur" (kalıp ya da kelime hedefi), canlı hata kontrolü, **Claude'a sor** butonu, tarihli geçmiş |
 | **Hata defteri** | 59 kurallık hata motoru (en sık yaptığım 12 hata türü + modal/gelecek zaman). Hızlı kontrol, kategori özeti, son hatalar, her kategori için ilgili gramer alıştırmasına bağlantı |
 | **Ayarlar & yedek** | Tema (açık/koyu/sistem), günlük hedefler, JSON yedek indir/yükle, ilerlemeyi sıfırla |
@@ -52,6 +53,7 @@ src/
 │  ├─ vocab/            Kelime listesi + /vocab/study çalışma oturumu
 │  ├─ grammar/          Konu listesi + /grammar/[topic]
 │  ├─ phrases/          Kalıplar + /phrases/practice alıştırması
+│  ├─ common/           En sık kalıplar + /common/practice alıştırması
 │  ├─ reading/          Makale listesi + /reading/[id]
 │  ├─ writing/          Günlük, kendi cümleni kur, geçmiş
 │  ├─ mistakes/         Hata defteri ve hızlı kontrol
@@ -61,6 +63,7 @@ src/
 │  ├─ vocab/day1..7.ts  Kelimeler (PDF'teki 7 günlük plan)
 │  ├─ vocab/core-*.ts   Sık kullanılan 100 kelime (4 grup)
 │  ├─ phrases/*.ts      Kalıplaşmış ifadeler (kategori başına bir dosya)
+│  ├─ common/*.ts       Sık kelimeler (get, make…) ve kalıpları, karıştırılan gruplar
 │  ├─ grammar/*.ts      Gramer konuları ve alıştırmalar
 │  ├─ reading/*.ts      Makaleler, sözlükçe, sorular
 │  ├─ rules.ts          Hata kontrol kuralları + yazım hataları sözlüğü
@@ -137,6 +140,16 @@ p("I'm running late.", "Geç kalıyorum.", "Sorry, I'm running late. I'll be the
 ```
 
 `answers` başka doğru söyleyişleri listeler (gramer alıştırmalarındaki `(a|b)` ve `[isteğe bağlı]` söz dizimi geçerli). Örnek cümle ifadeyi içermeli (test kontrol eder). Yeni kategori için dosyayı `defineCategory(...)` ile oluşturup `index.ts` içindeki `PHRASE_CATEGORIES` listesine ekle.
+
+### Sık kelime kalıbı
+`src/content/common/words-1.ts` ya da `words-2.ts` içinde ilgili kelimenin listesine bir satır ekle:
+
+```ts
+u("get up", "kalkmak", "I {get} up at seven every morning."),
+u("take a break", "mola vermek", "Let's {take} a break.", { alsoOk: ["have"], answers: ["have a break"] }),
+```
+
+Örnekte kelimenin çekimli hâli `{süslü parantez}` içine yazılır; alıştırmalar orayı boşluk yapar. Cümlede zaman belli olsun (yesterday, every day, right now…) ki "doğru biçim" sorusunun tek cevabı olsun. Boşluğa başka kelime de uyuyorsa `alsoOk` ile belirt; o kelime "Hangisi?" sorusunda şık olarak çıkmaz. Yeni kelime için `defineWord(...)` ile tanımlayıp `index.ts` içindeki `COMMON_WORDS` listesine ekle.
 
 ### Yazma kalıbı
 `src/content/writing.ts` içindeki `PATTERNS` listesine `{ id, label, hint, example, test }` ekle. `test` regex'i, kalıbın cümlede gerçekten kullanıldığını kontrol eder. Örnek cümle kendi testini geçmek zorundadır (otomatik test edilir).
