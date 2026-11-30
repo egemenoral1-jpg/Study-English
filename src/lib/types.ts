@@ -13,7 +13,9 @@ export type PartOfSpeech =
   | "adverb"
   | "phrase"
   | "conjunction"
-  | "preposition";
+  | "preposition"
+  | "pronoun"
+  | "determiner";
 
 /** Türkçe kelime türü etiketleri (arayüzde gösterilir). */
 export const POS_LABELS: Record<PartOfSpeech, string> = {
@@ -24,6 +26,8 @@ export const POS_LABELS: Record<PartOfSpeech, string> = {
   phrase: "kalıp",
   conjunction: "bağlaç",
   preposition: "edat",
+  pronoun: "zamir",
+  determiner: "belirteç",
 };
 
 /** İçerik dosyasındaki tek bir kelime. */
