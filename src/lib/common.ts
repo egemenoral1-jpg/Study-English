@@ -77,6 +77,24 @@ export function chooseOptions(item: CommonItem, candidates: string[], rnd: () =>
   return shuffle([item.word, ...distractors], rnd);
 }
 
+/**
+ * Şıkkı cümledeki biçime çevirir: "We have {done} business" → make şıkkı "made" olarak gösterilir.
+ * Geçmiş zaman ile 3. hâl aynı yazılıyorsa (made/made) öncesindeki have/be'ye bakılır.
+ */
+export function optionForm(item: CommonItem, option: string, words: Record<string, { forms: string[] }>): string {
+  const { before, form } = splitExample(item.example);
+  const own = words[item.word]?.forms ?? [];
+  const target = words[option]?.forms;
+  if (!target) return option;
+  const lower = form.toLowerCase();
+  const perfect = /\b(have|has|had|'ve|'s|been|be|being|is|are|was|were)\s+(\w+\s+)?$/i.test(before);
+  let idx = own.indexOf(lower);
+  if (perfect && own[4] === lower) idx = 4;
+  if (idx < 0) return option;
+  const out = target[idx];
+  return form[0] === form[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;
+}
+
 export type SessionMode =
   /** Tek kelime: "Hangisi?" anlamsız olur (cevap hep aynı) → biçim + çeviri */
   | { type: "word"; word: string }

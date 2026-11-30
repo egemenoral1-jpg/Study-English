@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_USES, COMMON_WORDS, GROUPS, WORD_BY_ID } from "@/content/common";
-import { buildSession, checkForm, checkTranslate, chooseOptions, plainExample, splitExample, translateAnswers } from "./common";
+import { buildSession, checkForm, checkTranslate, chooseOptions, optionForm, plainExample, splitExample, translateAnswers } from "./common";
 import { tokenize } from "./text";
 
 /** Sabit tohumlu basit rastgele sayı üreteci (testler tekrarlanabilir olsun). */
@@ -112,5 +112,17 @@ describe("alıştırma mantığı", () => {
       expect(e.options!.every((o) => words.includes(o))).toBe(true);
       expect(e.options).toContain(e.item.word);
     }
+  });
+});
+
+describe("şıkların biçimi", () => {
+  const find = (id: string) => ALL_USES.find((u) => u.id === id)!;
+  it("cümledeki çekime uyar", () => {
+    expect(optionForm(find("common:do:do-business"), "make", WORD_BY_ID)).toBe("made");
+    expect(optionForm(find("common:do:do-business"), "do", WORD_BY_ID)).toBe("done");
+    expect(optionForm(find("common:make:make-breakfast"), "do", WORD_BY_ID)).toBe("did");
+    expect(optionForm(find("common:do:do-the-shopping"), "make", WORD_BY_ID)).toBe("makes");
+    expect(optionForm(find("common:make:make-sure"), "do", WORD_BY_ID)).toBe("Do");
+    expect(optionForm(find("common:make:make-progress"), "do", WORD_BY_ID)).toBe("doing");
   });
 });
