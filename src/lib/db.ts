@@ -10,6 +10,7 @@ import type {
   ActivityRecord,
   MistakeRecord,
   MistakeSource,
+  NoteRecord,
   PhraseProgressRecord,
   ReadingAnswerRecord,
   SettingRecord,
@@ -28,6 +29,7 @@ export class StudyDB extends Dexie {
   readingAnswers!: Table<ReadingAnswerRecord, number>;
   settings!: Table<SettingRecord, string>;
   phraseProgress!: Table<PhraseProgressRecord, string>;
+  notes!: Table<NoteRecord, number>;
 
   constructor() {
     super("study-english");
@@ -48,6 +50,10 @@ export class StudyDB extends Dexie {
     // v3: Kalıplar bölümünün ilerleme tablosu
     this.version(3).stores({
       phraseProgress: "id, lastTs",
+    });
+    // v4: Defterim (serbest notlar)
+    this.version(4).stores({
+      notes: "++id, updatedTs",
     });
   }
 }
@@ -145,7 +151,7 @@ export async function setSetting<K extends keyof Settings>(key: K, value: Settin
 
 // ─────────────────────────── Yedekleme ───────────────────────────
 
-const BACKUP_TABLES = ["words", "activity", "mistakes", "writings", "readingAnswers", "settings", "phraseProgress"] as const;
+const BACKUP_TABLES = ["words", "activity", "mistakes", "writings", "readingAnswers", "settings", "phraseProgress", "notes"] as const;
 
 export interface BackupFile {
   app: "study-english";

@@ -131,6 +131,15 @@ export interface WritingRecord {
   categories: string[];
 }
 
+/** Defterim: serbest not sayfası. html yalnızca metin + siyah/kırmızı renk içerir (bkz. src/lib/notes.ts). */
+export interface NoteRecord {
+  id?: number;
+  title: string;
+  html: string;
+  createdTs: number;
+  updatedTs: number;
+}
+
 export type SelfGrade = "correct" | "close" | "wrong";
 
 export interface ReadingAnswerRecord {
