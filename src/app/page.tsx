@@ -9,8 +9,8 @@ import { WeeklyChart } from "@/components/WeeklyChart";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CATEGORY_MAP, categoryLabel } from "@/content/categories";
 
-function greeting() {
-  const h = new Date().getHours();
+function greeting(now: Date) {
+  const h = now.getHours();
   if (h < 6) return "İyi geceler";
   if (h < 12) return "Günaydın";
   if (h < 18) return "İyi günler";
@@ -19,13 +19,17 @@ function greeting() {
 
 export default function Dashboard() {
   const [ready, setReady] = useState(false);
+  // Saat ve tarih yalnızca tarayıcıda hesaplanır: statik HTML derleme anında üretildiği için
+  // orada hesaplansa ziyaret saatiyle uyuşmaz (hidrasyon hatası).
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    setNow(new Date());
     ensureSeeded().then(() => setReady(true));
   }, []);
   // useLiveQuery: veritabanı değişince ekran kendiliğinden güncellenir
   const data = useLiveQuery(() => (ready ? loadDashboard() : undefined), [ready]);
 
-  const todayLabel = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+  const todayLabel = now ? now.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" }) : " ";
   const tasksDone = data?.tasks.filter((t) => t.done >= t.goal).length ?? 0;
 
   return (
@@ -33,7 +37,7 @@ export default function Dashboard() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-stone-500 capitalize">{todayLabel}</p>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{greeting()} 👋</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{now ? greeting(now) : "Merhaba"} 👋</h1>
         </div>
         <Link href="/settings/" className="btn-ghost text-xs md:hidden">
           ⚙ Ayarlar
