@@ -3,6 +3,8 @@
 İngilizcemi A2'den B1'e taşımak için yaptığım kişisel çalışma uygulaması.
 **API yok, ücretli servis yok, sunucu yok.** Her şey tarayıcıda çalışır, veriler tarayıcının IndexedDB'sinde saklanır.
 
+🌐 **Canlı site:** https://egemenoral1-jpg.github.io/Study-English/
+
 ## Ne var?
 
 | Bölüm | Ne yapar |
@@ -42,6 +44,12 @@ npm start          # out/ klasörünü yerelde sunar
 ```
 
 `npm run build` çıktısı (`out/`) tamamen statiktir; GitHub Pages, Netlify, Vercel ya da herhangi bir statik sunucuya olduğu gibi yüklenebilir.
+
+### Yayın (GitHub Pages)
+
+`main`'e her push'ta `.github/workflows/deploy.yml` çalışır: tip kontrolü → testler → `BASE_PATH=/Study-English npm run build` → GitHub Pages. Testlerden biri düşerse site güncellenmez, eski sürüm yayında kalır. Repo ayarlarında **Settings → Pages → Source: GitHub Actions** seçili olmalı.
+
+> Canlı site ile `localhost` tarayıcı için **farklı sitelerdir**: notlar, ilerleme ve kelime destesi birinden ötekine kendiliğinden geçmez. Taşımak için **Ayarlar → Yedeği indir** / **Yedekten geri yükle**.
 
 > **Önemli:** Veriler tarayıcıya bağlıdır. Başka bir tarayıcıya/bilgisayara geçmeden önce **Ayarlar → Yedeği indir** ile JSON yedeği al, yeni yerde **Yedekten geri yükle**.
 
