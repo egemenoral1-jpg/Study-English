@@ -25,10 +25,11 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      - run: npm ci
+      # npm ci, Tailwind wasm paketinin kilit dosyası hatası yüzünden düşebiliyor; o zaman npm install ile kur
+      - run: npm ci || npm install --no-audit --no-fund
       - run: npm run lint
       - run: npm test
 
