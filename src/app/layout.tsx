@@ -3,9 +3,17 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { AppInit } from "@/components/AppInit";
 
+const base = process.env.BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: "Study English · A2 → B1",
   description: "Kişisel İngilizce çalışma alanı: kelime, gramer, okuma ve yazma.",
+  icons: {
+    icon: [{ url: `${base}/icons/favicon-32.png`, sizes: "32x32", type: "image/png" }],
+    apple: [{ url: `${base}/icons/apple-touch-icon.png`, sizes: "180x180" }],
+  },
+  // iPhone'da "Ana Ekrana Ekle" ile tam ekran uygulama gibi açılsın
+  appleWebApp: { capable: true, title: "Study English", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
