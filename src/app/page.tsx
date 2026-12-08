@@ -6,6 +6,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { ensureSeeded } from "@/lib/db";
 import { loadDashboard } from "@/lib/stats";
 import { WeeklyChart } from "@/components/WeeklyChart";
+import { DailyWords } from "@/components/words/DailyWords";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CATEGORY_MAP, categoryLabel } from "@/content/categories";
 
@@ -98,14 +99,17 @@ export default function Dashboard() {
       </div>
 
       {/* Hızlı başlat */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         <QuickLink href="/vocab/study/" title="Kelime tekrarı" sub={data ? `${data.dueWords} kart bekliyor` : "…"} icon="Aa" />
         <QuickLink href="/grammar/" title="Gramer" sub="Tek kalıp, bol pratik" icon="§" />
         <QuickLink href="/phrases/practice/" title="Kalıplar" sub="Kalıplaşmış ifadeler" icon="❝" />
         <QuickLink href="/common/practice/" title="Sık kalıplar" sub="get, make, take, do…" icon="★" />
+        <QuickLink href="/words/quiz/" title="Sözlük testi" sub="539 sık kelime" icon="≣" />
         <QuickLink href="/reading/" title="Okuma" sub="Bilgisayar konulu makaleler" icon="❡" />
         <QuickLink href="/writing/" title="Günlük yaz" sub="Bugün neler yaptın?" icon="✎" />
       </div>
+
+      <DailyWords />
 
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="card lg:col-span-3">
