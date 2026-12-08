@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DEFAULT_SETTINGS, db, exportAll, getSettings, importAll, setSetting, type BackupFile, type Settings } from "@/lib/db";
 import { toDateKey } from "@/lib/date";
+import { getUsage, requestPersistence, type Persistence, type StorageUsage } from "@/lib/storage";
 
 const FIELDS: { key: keyof Settings; label: string; hint: string; min: number; max: number }[] = [
   { key: "newPerDay", label: "Günlük yeni kelime", hint: "Bir günde en fazla kaç yeni kart gelsin.", min: 0, max: 60 },
@@ -25,7 +26,16 @@ export default function SettingsPage() {
     mistakes: await db.mistakes.count(),
     writings: await db.writings.count(),
     readingAnswers: await db.readingAnswers.count(),
+    phraseProgress: await db.phraseProgress.count(),
+    notes: await db.notes.count(),
   }));
+  const [persist, setPersist] = useState<Persistence | null>(null);
+  const [usage, setUsage] = useState<StorageUsage | null>(null);
+
+  useEffect(() => {
+    requestPersistence().then(setPersist);
+    getUsage().then(setUsage);
+  }, []);
 
   useEffect(() => {
     getSettings().then(setSettings);
@@ -64,9 +74,16 @@ export default function SettingsPage() {
   }
 
   async function resetProgress() {
-    if (!confirm("TÜM ilerleme (kelime tekrarları, hatalar, yazılar, okuma cevapları) silinecek. Önce yedek almanı öneririm. Emin misin?")) return;
-    await db.transaction("rw", [db.activity, db.mistakes, db.writings, db.readingAnswers, db.settings, db.words], async () => {
-      await Promise.all([db.activity.clear(), db.mistakes.clear(), db.writings.clear(), db.readingAnswers.clear(), db.settings.clear()]);
+    if (!confirm("TÜM ilerleme (kelime tekrarları, kalıplar, hatalar, yazılar, okuma cevapları) silinecek. Defter notların silinmez. Emin misin?")) return;
+    await db.transaction("rw", [db.activity, db.mistakes, db.writings, db.readingAnswers, db.settings, db.words, db.phraseProgress], async () => {
+      await Promise.all([
+        db.activity.clear(),
+        db.mistakes.clear(),
+        db.writings.clear(),
+        db.readingAnswers.clear(),
+        db.settings.clear(),
+        db.phraseProgress.clear(),
+      ]);
       // Kendi eklediğin kelimeler kalır; tüm kelimelerin SRS durumu sıfırlanır
       await db.words.toCollection().modify({ ease: 2.5, interval: 0, reps: 0, lapses: 0, due: 0, lastReview: undefined, firstReview: undefined });
     });
@@ -108,6 +125,32 @@ export default function SettingsPage() {
             ))}
         </section>
 
+        <section className="card space-y-3 lg:col-span-2">
+          <h2 className="font-semibold">Veri güvenliği</h2>
+          {persist === "persisted" && (
+            <p className="text-sm text-emerald-700 dark:text-emerald-400">
+              ✓ Kalıcı depolama açık: tarayıcı, yer darlığında bile bu sitenin verilerini kendiliğinden silmez. Sadece sen “site verilerini temizle” dersen silinir.
+            </p>
+          )}
+          {persist === "not-persisted" && (
+            <div className="space-y-2">
+              <p className="text-sm text-amber-700 dark:text-amber-400">
+                ⚠ Kalıcı depolama henüz açık değil. Tarayıcı, diskte yer azalırsa verilerini silebilir. Siteyi ana ekrana / masaüstüne eklemek ya da
+                sık kullanmak bu izni genelde açar.
+              </p>
+              <button className="btn btn-ghost text-sm" onClick={() => requestPersistence().then(setPersist)}>
+                Tekrar iste
+              </button>
+            </div>
+          )}
+          {persist === "unsupported" && <p className="text-sm text-stone-500">Bu tarayıcı kalıcı depolamayı desteklemiyor; düzenli yedek almanı öneririm.</p>}
+          {usage && (
+            <p className="text-xs text-stone-500">
+              Kullanılan alan: {usage.usedMB < 1 ? `${Math.max(1, Math.round(usage.usedMB * 1024))} KB` : `${usage.usedMB.toFixed(1)} MB`}
+            </p>
+          )}
+        </section>
+
         <section className="card space-y-4 lg:col-span-2">
           <h2 className="font-semibold">Yedekleme</h2>
           <p className="text-sm text-stone-500">
@@ -120,6 +163,8 @@ export default function SettingsPage() {
               <span className="chip px-2.5 py-1">{counts.mistakes} hata kaydı</span>
               <span className="chip px-2.5 py-1">{counts.writings} yazı</span>
               <span className="chip px-2.5 py-1">{counts.readingAnswers} okuma cevabı</span>
+              <span className="chip px-2.5 py-1">{counts.phraseProgress} çalışılan kalıp</span>
+              <span className="chip px-2.5 py-1">{counts.notes} defter sayfası</span>
             </div>
           )}
           <div className="flex flex-wrap gap-2">
@@ -144,7 +189,7 @@ export default function SettingsPage() {
 
         <section className="card space-y-3 border-red-200 lg:col-span-2 dark:border-red-900/60">
           <h2 className="font-semibold text-red-700 dark:text-red-400">Tehlikeli bölge</h2>
-          <p className="text-sm text-stone-500">Tüm ilerlemeyi sıfırlar. Kendi eklediğin kelimeler silinmez, sadece tekrar geçmişleri sıfırlanır.</p>
+          <p className="text-sm text-stone-500">Tüm ilerlemeyi sıfırlar. Kendi eklediğin kelimeler ve defter notların silinmez; kelimelerin sadece tekrar geçmişi sıfırlanır.</p>
           <button className="btn border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40" onClick={resetProgress}>
             İlerlemeyi sıfırla
           </button>
