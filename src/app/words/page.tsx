@@ -1,10 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useLiveQuery } from "dexie-react-hooks";
 import { PageHeader } from "@/components/PageHeader";
 import { DictRow } from "@/components/words/DictRow";
 import { WordsTabs } from "@/components/words/WordsTabs";
 import { DICT_POS_LABELS, DICT_SECTIONS, DICTIONARY, LEVEL_LABELS, type DictLevel, type DictPos } from "@/content/dictionary";
+import { db } from "@/lib/db";
+import { progressId } from "@/lib/dictQuiz";
+import { isLearned } from "@/lib/phrases";
 
 type PosFilter = DictPos | "all";
 type LevelFilter = DictLevel | 0;
@@ -26,6 +31,10 @@ export default function WordsPage() {
   const [pos, setPos] = useState<PosFilter>("all");
   const [level, setLevel] = useState<LevelFilter>(0);
   const [query, setQuery] = useState("");
+  const [onlyUnknown, setOnlyUnknown] = useState(false);
+  const rows = useLiveQuery(() => db.phraseProgress.where("id").startsWith("dict:").toArray(), []);
+  const learned = useMemo(() => new Set((rows ?? []).filter((r) => isLearned(r)).map((r) => r.id)), [rows]);
+  const isKnown = (id: string) => learned.has(`dict:${id}`);
 
   const q = fold(query.trim());
   const sections = useMemo(
@@ -33,10 +42,15 @@ export default function WordsPage() {
       DICT_SECTIONS.filter((s) => pos === "all" || s.pos === pos)
         .map((s) => ({
           ...s,
-          entries: s.entries.filter((e) => (!level || e.level === level) && (!q || fold(e.en).includes(q) || fold(e.tr).includes(q))),
+          entries: s.entries.filter(
+            (e) =>
+              (!level || e.level === level) &&
+              (!onlyUnknown || !learned.has(progressId(e))) &&
+              (!q || fold(e.en).includes(q) || fold(e.tr).includes(q)),
+          ),
         }))
         .filter((s) => s.entries.length),
-    [pos, level, q],
+    [pos, level, q, onlyUnknown, learned],
   );
   const shown = sections.reduce((n, s) => n + s.entries.length, 0);
 
@@ -52,6 +66,11 @@ export default function WordsPage() {
       <PageHeader
         title="En çok kullanılan kelimeler"
         subtitle={`Günlük hayatta en sık kullanılan ${DICTIONARY.length} İngilizce kelime ve Türkçeleri. Türe göre ayrılmış, her türde basitten zora sıralı. 🔊 ile dinle, + ile kelime destene ekle.`}
+        action={
+          <Link href="/words/quiz/" className="btn-primary">
+            🎯 Kendini test et
+          </Link>
+        }
       />
       <WordsTabs />
 
@@ -80,7 +99,12 @@ export default function WordsPage() {
               {l ? LEVEL_LABELS[l] : "Hepsi"}
             </button>
           ))}
-          <span className="ml-auto text-xs tabular-nums text-stone-500">{shown} kelime</span>
+          <button className={chip(onlyUnknown)} onClick={() => setOnlyUnknown(!onlyUnknown)}>
+            Sadece öğrenmediklerim
+          </button>
+          <span className="ml-auto text-xs tabular-nums text-stone-500">
+            {shown} kelime · {learned.size} öğrenildi
+          </span>
         </div>
       </section>
 
@@ -94,7 +118,7 @@ export default function WordsPage() {
             </h2>
             <ul className="grid gap-x-8 md:grid-cols-2">
               {s.entries.map((e) => (
-                <DictRow key={e.id} entry={e} />
+                <DictRow key={e.id} entry={e} learned={isKnown(e.id)} />
               ))}
             </ul>
           </section>

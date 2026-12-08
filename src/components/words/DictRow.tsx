@@ -12,7 +12,7 @@ const LEVEL_CLS = {
 } as const;
 
 /** Sözlükte tek satır: kelime, telaffuz, Türkçesi, seviye ve "desteye ekle". */
-export function DictRow({ entry }: { entry: DictEntry }) {
+export function DictRow({ entry, learned = false }: { entry: DictEntry; learned?: boolean }) {
   const [state, setState] = useState<"idle" | "added" | "exists">("idle");
 
   async function add() {
@@ -24,7 +24,14 @@ export function DictRow({ entry }: { entry: DictEntry }) {
   return (
     <li className="flex items-center gap-2 border-b border-stone-100 py-2 last:border-0 dark:border-stone-800">
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
-        <span className="font-serif text-base font-semibold">{entry.en}</span>
+        <span className="font-serif text-base font-semibold">
+          {entry.en}
+          {learned && (
+            <span className="ml-1 align-middle text-xs text-emerald-600 dark:text-emerald-400" title="Testte 2 kez üst üste doğru bildin">
+              ✓
+            </span>
+          )}
+        </span>
         <span className="text-sm text-stone-600 dark:text-stone-300">{entry.tr}</span>
       </div>
       <SpeakButton text={entry.en.replace(" / ", ", ")} />
