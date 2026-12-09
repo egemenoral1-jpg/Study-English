@@ -131,11 +131,24 @@ export interface WritingRecord {
   categories: string[];
 }
 
-/** Defterim: serbest not sayfası. html yalnızca metin + siyah/kırmızı renk içerir (bkz. src/lib/notes.ts). */
+/** Defterim kelime sayfasındaki tek kelime: İngilizcesi siyah, Türkçesi kırmızı yazılır. */
+export interface NoteWord {
+  en: string;
+  tr: string;
+  addedTs: number;
+}
+
+/**
+ * Defterim sayfası.
+ * - Serbest sayfa (kind yok ya da "free"): html yalnızca metin + siyah/kırmızı renk içerir (bkz. src/lib/notes.ts).
+ * - Kelime sayfası (kind "words"): sözlükteki + ile eklenen kelimeler, 14 satır × 3 sütun (bkz. src/lib/wordPages.ts).
+ */
 export interface NoteRecord {
   id?: number;
+  kind?: "free" | "words";
   title: string;
   html: string;
+  words?: NoteWord[];
   createdTs: number;
   updatedTs: number;
 }
