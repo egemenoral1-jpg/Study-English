@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { PageHeader } from "@/components/PageHeader";
 import { DictRow } from "@/components/words/DictRow";
+import { useNotebookKeys } from "@/components/words/useNotebookKeys";
+import { wordKey } from "@/lib/wordPages";
 import { WordsTabs } from "@/components/words/WordsTabs";
 import { DICT_POS_LABELS, DICT_SECTIONS, DICTIONARY, LEVEL_LABELS, type DictLevel, type DictPos } from "@/content/dictionary";
 import { db } from "@/lib/db";
@@ -32,6 +34,7 @@ export default function WordsPage() {
   const [level, setLevel] = useState<LevelFilter>(0);
   const [query, setQuery] = useState("");
   const [onlyUnknown, setOnlyUnknown] = useState(false);
+  const notebook = useNotebookKeys();
   const rows = useLiveQuery(() => db.phraseProgress.where("id").startsWith("dict:").toArray(), []);
   const learned = useMemo(() => new Set((rows ?? []).filter((r) => isLearned(r)).map((r) => r.id)), [rows]);
   const isKnown = (id: string) => learned.has(`dict:${id}`);
@@ -118,7 +121,7 @@ export default function WordsPage() {
             </h2>
             <ul className="grid gap-x-8 md:grid-cols-2">
               {s.entries.map((e) => (
-                <DictRow key={e.id} entry={e} learned={isKnown(e.id)} />
+                <DictRow key={e.id} entry={e} learned={isKnown(e.id)} inNotebook={notebook.has(wordKey(e.en))} />
               ))}
             </ul>
           </section>

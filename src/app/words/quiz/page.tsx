@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { SpeakButton } from "@/components/SpeakButton";
 import { DictRow } from "@/components/words/DictRow";
+import { useNotebookKeys } from "@/components/words/useNotebookKeys";
+import { wordKey } from "@/lib/wordPages";
 import { WordsTabs } from "@/components/words/WordsTabs";
 import { DICT_POS_LABELS, DICT_SECTIONS, DICTIONARY, LEVEL_LABELS, type DictEntry, type DictLevel, type DictPos } from "@/content/dictionary";
 import { db, logActivity } from "@/lib/db";
@@ -28,6 +30,7 @@ export default function DictQuizPage() {
   const [wrong, setWrong] = useState<DictEntry[]>([]);
   const [score, setScore] = useState({ correct: 0, learned: 0 });
   const nextRef = useRef<HTMLButtonElement>(null);
+  const notebook = useNotebookKeys();
 
   const pool = DICTIONARY.filter((e) => (setup.pos === "all" || e.pos === setup.pos) && (!setup.level || e.level === setup.level));
 
@@ -227,7 +230,7 @@ export default function DictQuizPage() {
               <h3 className="mb-1 text-sm font-semibold">Yanlış yaptıkların: bunlar sonraki testlerde önce gelecek</h3>
               <ul>
                 {wrong.map((e) => (
-                  <DictRow key={e.id} entry={e} />
+                  <DictRow key={e.id} entry={e} inNotebook={notebook.has(wordKey(e.en))} />
                 ))}
               </ul>
             </div>

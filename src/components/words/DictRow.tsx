@@ -4,6 +4,7 @@ import { useState } from "react";
 import { SpeakButton } from "@/components/SpeakButton";
 import { LEVEL_LABELS, type DictEntry } from "@/content/dictionary";
 import { addCustomWord, findWord } from "@/lib/vocab";
+import { addWordToNotebook } from "@/lib/wordPages";
 
 const LEVEL_CLS = {
   1: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
@@ -11,14 +12,26 @@ const LEVEL_CLS = {
   3: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
 } as const;
 
-/** Sözlükte tek satır: kelime, telaffuz, Türkçesi, seviye ve "desteye ekle". */
-export function DictRow({ entry, learned = false }: { entry: DictEntry; learned?: boolean }) {
-  const [state, setState] = useState<"idle" | "added" | "exists">("idle");
+/**
+ * Sözlükte tek satır: kelime, telaffuz, Türkçesi, seviye ve "+".
+ * + kelimeyi Defterim'deki kelime sayfasına yazar (İngilizcesi siyah, Türkçesi kırmızı) ve kelime destesine de ekler.
+ */
+export function DictRow({ entry, learned = false, inNotebook = false }: { entry: DictEntry; learned?: boolean; inNotebook?: boolean }) {
+  const [busy, setBusy] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
+  const done = inNotebook || justAdded;
 
   async function add() {
-    if (await findWord(entry.en)) return setState("exists");
-    await addCustomWord({ word: entry.en, tr: entry.tr, pos: entry.pos, example: "", theme: "Sözlükten eklenenler" });
-    setState("added");
+    setBusy(true);
+    try {
+      await addWordToNotebook(entry.en, entry.tr);
+      if (!(await findWord(entry.en))) {
+        await addCustomWord({ word: entry.en, tr: entry.tr, pos: entry.pos, example: "", theme: "Sözlükten eklenenler" });
+      }
+      setJustAdded(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -39,11 +52,11 @@ export function DictRow({ entry, learned = false }: { entry: DictEntry; learned?
       <button
         className="w-7 shrink-0 rounded-lg text-center text-sm text-accent-700 hover:bg-accent-50 disabled:opacity-60 dark:text-accent-300 dark:hover:bg-accent-900/40"
         onClick={add}
-        disabled={state !== "idle"}
-        title={state === "idle" ? "Kelime destesine ekle" : state === "added" ? "Desteye eklendi" : "Zaten destede"}
-        aria-label={`${entry.en} kelimesini desteye ekle`}
+        disabled={done || busy}
+        title={done ? "Defterinde var" : "Defterime ekle (kelime destesine de eklenir)"}
+        aria-label={done ? `${entry.en} defterinde var` : `${entry.en} kelimesini defterime ekle`}
       >
-        {state === "idle" ? "+" : "✓"}
+        {done ? "✓" : "+"}
       </button>
     </li>
   );
