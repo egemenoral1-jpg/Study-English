@@ -8,6 +8,7 @@ import neighbours from "./neighbours";
 import rentingAFlat from "./renting-a-flat";
 import jobInterview from "./job-interview";
 import cookingForGuests from "./cooking-for-guests";
+import sleep from "./sleep";
 
 /** Günlük hayat okumaları, kolaydan zora. Yeni metin eklemek için bu klasörde dosyasını oluşturup buraya ekle. */
 export const DAILY_ARTICLES: Article[] = [
@@ -21,4 +22,5 @@ export const DAILY_ARTICLES: Article[] = [
   rentingAFlat,
   jobInterview,
   cookingForGuests,
+  sleep,
 ];
