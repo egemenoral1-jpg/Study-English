@@ -14,6 +14,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!ARTICLE_MAP[id]) notFound();
+  if (!ARTICLES.some((a) => a.id === id)) notFound();
   return <ArticleView articleId={id} />;
 }

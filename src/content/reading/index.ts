@@ -13,8 +13,9 @@ import algorithms from "./algorithms";
 import compilers from "./compilers";
 import encryption from "./encryption";
 import containers from "./containers";
+import { DAILY_ARTICLES } from "./daily";
 
-/** Tüm makaleler, kolaydan zora. Yeni makale eklemek için dosyasını oluşturup buraya ekle. */
+/** Bilgisayar mühendisliği makaleleri, kolaydan zora. Yeni makale eklemek için dosyasını oluşturup buraya ekle. */
 export const ARTICLES: Article[] = [
   // A2+
   operatingSystems,
@@ -36,7 +37,19 @@ export const ARTICLES: Article[] = [
   containers,
 ];
 
-export const ARTICLE_MAP: Record<string, Article> = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
+export { DAILY_ARTICLES };
+
+/** Her iki bölümün makaleleri (kimlikler bölümler arasında da benzersiz olmalı: cevaplar articleId ile saklanır). */
+export const ALL_ARTICLES: Article[] = [...DAILY_ARTICLES, ...ARTICLES];
+
+export const ARTICLE_MAP: Record<string, Article> = Object.fromEntries(ALL_ARTICLES.map((a) => [a.id, a]));
+
+/** Makalenin bulunduğu bölüm (geri bağlantısı ve başlığı için). */
+export function sectionOf(id: string): { href: string; label: string } {
+  return DAILY_ARTICLES.some((a) => a.id === id)
+    ? { href: "/daily-reading/", label: "Okuma" }
+    : { href: "/reading/", label: "Bilgisayar mühendisliği okumaları" };
+}
 
 export const LEVELS: Level[] = ["A2+", "B1-", "B1", "B1+"];
 

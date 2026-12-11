@@ -99,12 +99,13 @@ export default function Dashboard() {
       </div>
 
       {/* Hızlı başlat */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
         <QuickLink href="/vocab/study/" title="Kelime tekrarı" sub={data ? `${data.dueWords} kart bekliyor` : "…"} icon="Aa" />
         <QuickLink href="/grammar/" title="Gramer" sub="Tek kalıp, bol pratik" icon="§" />
         <QuickLink href="/phrases/practice/" title="Kalıplar" sub="Kalıplaşmış ifadeler" icon="❝" />
         <QuickLink href="/common/practice/" title="Sık kalıplar" sub="get, make, take, do…" icon="★" />
         <QuickLink href="/words/quiz/" title="Sözlük testi" sub="539 sık kelime" icon="≣" />
+        <QuickLink href="/daily-reading/" title="Okuma" sub="Günlük hayattan metinler" icon="❡" />
         <QuickLink href="/reading/" title="Mühendislik okumaları" sub="Bilgisayar konulu makaleler" icon="⌨" />
         <QuickLink href="/writing/" title="Günlük yaz" sub="Bugün neler yaptın?" icon="✎" />
       </div>

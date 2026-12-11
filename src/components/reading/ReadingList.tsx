@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { PageHeader } from "@/components/PageHeader";
-import { ARTICLES, LEVELS, wordCount, type Level } from "@/content/reading";
+import { LEVELS, wordCount, type Article, type Level } from "@/content/reading";
 import { db } from "@/lib/db";
 
-export default function ReadingPage() {
+/** Okuma bölümü listesi (hem günlük hayat hem bilgisayar mühendisliği bölümü kullanır). */
+export function ReadingList({ articles, title, subtitle, basePath }: { articles: Article[]; title: string; subtitle: string; basePath: string }) {
   const [level, setLevel] = useState<Level | null>(null);
   const answers = useLiveQuery(() => db.readingAnswers.toArray(), []);
 
@@ -26,17 +27,17 @@ export default function ReadingPage() {
     return out;
   }, [answers]);
 
-  const list = ARTICLES.filter((a) => !level || a.level === level);
+  const list = articles.filter((a) => !level || a.level === level);
 
   return (
     <>
-      <PageHeader title="Bilgisayar mühendisliği okumaları" subtitle="Bilgisayar mühendisliği konulu kısa makaleler (250–350 kelime). Zor kelimelere tıkla, soruları kendi cümlenle cevapla." />
+      <PageHeader title={title} subtitle={subtitle} />
 
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Seviye filtresi">
         <button className={`chip px-3 py-1 ${!level ? "bg-accent-600 text-white dark:bg-accent-500 dark:text-stone-950" : ""}`} onClick={() => setLevel(null)}>
           Tümü
         </button>
-        {LEVELS.map((l) => (
+        {LEVELS.filter((l) => articles.some((a) => a.level === l)).map((l) => (
           <button key={l} className={`chip px-3 py-1 ${level === l ? "bg-accent-600 text-white dark:bg-accent-500 dark:text-stone-950" : ""}`} onClick={() => setLevel(l)}>
             {l}
           </button>
@@ -48,7 +49,7 @@ export default function ReadingPage() {
           const p = progress.get(a.id);
           return (
             <li key={a.id}>
-              <Link href={`/reading/${a.id}/`} className="card group flex h-full flex-col gap-2 transition hover:border-accent-300 dark:hover:border-accent-700">
+              <Link href={`${basePath}${a.id}/`} className="card group flex h-full flex-col gap-2 transition hover:border-accent-300 dark:hover:border-accent-700">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="rounded-full bg-accent-100 px-2.5 py-0.5 font-semibold text-accent-800 dark:bg-accent-900/60 dark:text-accent-200">{a.level}</span>
                   <span className="text-stone-500">{a.topic}</span>

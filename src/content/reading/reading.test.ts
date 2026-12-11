@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ARTICLES, LEVELS, wordCount } from "./index";
+import { ALL_ARTICLES, ARTICLES, LEVELS, wordCount } from "./index";
 
 describe("okuma içeriği", () => {
   it("en az 6 makale ve her seviyeden en az bir tane", () => {
@@ -7,7 +7,12 @@ describe("okuma içeriği", () => {
     for (const level of LEVELS) expect(ARTICLES.some((a) => a.level === level), level).toBe(true);
   });
 
-  for (const a of ARTICLES) {
+  it("makale kimlikleri iki bölümde de benzersiz", () => {
+    const ids = ALL_ARTICLES.map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  for (const a of ALL_ARTICLES) {
     describe(a.title, () => {
       it("250–350 kelime", () => {
         const n = wordCount(a);

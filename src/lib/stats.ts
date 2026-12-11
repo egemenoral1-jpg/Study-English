@@ -59,7 +59,7 @@ export async function loadDashboard(): Promise<DashboardData> {
     { id: "review", label: "Kelime tekrarı", done: t.review, goal: settings.dailyReviews, href: "/vocab/study/" },
     { id: "grammar", label: "Gramer alıştırması", done: t.grammar, goal: settings.dailyGrammar, href: "/grammar/" },
     { id: "phrases", label: "Kalıp alıştırması", done: t.phrases, goal: settings.dailyPhrases, href: "/phrases/" },
-    { id: "reading", label: "Okuma (1 makale sorusu)", done: Math.min(t.reading, 1), goal: 1, href: "/reading/" },
+    { id: "reading", label: "Okuma (1 makale sorusu)", done: Math.min(t.reading, 1), goal: 1, href: "/daily-reading/" },
     { id: "writing", label: "Yazma (günlük)", done: Math.min(t.writing, 1), goal: 1, href: "/writing/" },
   ];
 

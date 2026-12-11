@@ -6,7 +6,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { SpeakButton } from "@/components/SpeakButton";
 import { GlossaryPopup } from "./GlossaryPopup";
 import { QuestionBlock } from "./QuestionBlock";
-import { ARTICLE_MAP, wordCount, type GlossaryItem } from "@/content/reading";
+import { ARTICLE_MAP, sectionOf, wordCount, type GlossaryItem } from "@/content/reading";
 import { markGlossary, sentenceContaining } from "@/lib/reading";
 import { db } from "@/lib/db";
 import type { ReadingAnswerRecord } from "@/lib/types";
@@ -29,8 +29,8 @@ export function ArticleView({ articleId }: { articleId: string }) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link href="/reading/" className="text-sm text-stone-500 hover:underline">
-        ← Tüm makaleler
+      <Link href={sectionOf(articleId).href} className="text-sm text-stone-500 hover:underline">
+        ← {sectionOf(articleId).label}
       </Link>
 
       <article className="card space-y-4 sm:p-8">
