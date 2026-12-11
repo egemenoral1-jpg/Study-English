@@ -1,8 +1,10 @@
 import type { Article } from "../types";
 import morningRoutine from "./morning-routine";
+import atTheCafe from "./at-the-cafe";
 
 /** Günlük hayat okumaları, kolaydan zora. Yeni metin eklemek için bu klasörde dosyasını oluşturup buraya ekle. */
 export const DAILY_ARTICLES: Article[] = [
   // A2+
   morningRoutine,
+  atTheCafe,
 ];
