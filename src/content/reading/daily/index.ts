@@ -17,12 +17,15 @@ export const DAILY_ARTICLES: Article[] = [
   morningRoutine,
   atTheCafe,
   supermarket,
+  // B1-
   doctor,
   trainTrip,
   neighbours,
+  // B1
   rentingAFlat,
   jobInterview,
   cookingForGuests,
+  // B1+
   sleep,
   phoneHabits,
 ];

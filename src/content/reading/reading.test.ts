@@ -1,10 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { ALL_ARTICLES, ARTICLES, LEVELS, wordCount } from "./index";
+import { ALL_ARTICLES, ARTICLES, DAILY_ARTICLES, LEVELS, sectionOf, wordCount } from "./index";
 
 describe("okuma içeriği", () => {
   it("en az 6 makale ve her seviyeden en az bir tane", () => {
     expect(ARTICLES.length).toBeGreaterThanOrEqual(6);
     for (const level of LEVELS) expect(ARTICLES.some((a) => a.level === level), level).toBe(true);
+  });
+
+  it("günlük hayat bölümünde en az 8 metin ve her seviyeden en az bir tane", () => {
+    expect(DAILY_ARTICLES.length).toBeGreaterThanOrEqual(8);
+    for (const level of LEVELS) expect(DAILY_ARTICLES.some((a) => a.level === level), level).toBe(true);
+  });
+
+  it("günlük metinler Okuma bölümüne, diğerleri mühendislik bölümüne bağlanır", () => {
+    for (const a of DAILY_ARTICLES) expect(sectionOf(a.id).href).toBe("/daily-reading/");
+    for (const a of ARTICLES) expect(sectionOf(a.id).href).toBe("/reading/");
   });
 
   it("makale kimlikleri iki bölümde de benzersiz", () => {
