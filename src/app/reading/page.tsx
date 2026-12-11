@@ -30,7 +30,7 @@ export default function ReadingPage() {
 
   return (
     <>
-      <PageHeader title="Okuma" subtitle="Bilgisayar mühendisliği konulu kısa makaleler (250–350 kelime). Zor kelimelere tıkla, soruları kendi cümlenle cevapla." />
+      <PageHeader title="Bilgisayar mühendisliği okumaları" subtitle="Bilgisayar mühendisliği konulu kısa makaleler (250–350 kelime). Zor kelimelere tıkla, soruları kendi cümlenle cevapla." />
 
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Seviye filtresi">
         <button className={`chip px-3 py-1 ${!level ? "bg-accent-600 text-white dark:bg-accent-500 dark:text-stone-950" : ""}`} onClick={() => setLevel(null)}>

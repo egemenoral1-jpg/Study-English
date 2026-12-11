@@ -105,7 +105,7 @@ export default function Dashboard() {
         <QuickLink href="/phrases/practice/" title="Kalıplar" sub="Kalıplaşmış ifadeler" icon="❝" />
         <QuickLink href="/common/practice/" title="Sık kalıplar" sub="get, make, take, do…" icon="★" />
         <QuickLink href="/words/quiz/" title="Sözlük testi" sub="539 sık kelime" icon="≣" />
-        <QuickLink href="/reading/" title="Okuma" sub="Bilgisayar konulu makaleler" icon="❡" />
+        <QuickLink href="/reading/" title="Mühendislik okumaları" sub="Bilgisayar konulu makaleler" icon="⌨" />
         <QuickLink href="/writing/" title="Günlük yaz" sub="Bugün neler yaptın?" icon="✎" />
       </div>
 
