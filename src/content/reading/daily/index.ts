@@ -5,6 +5,7 @@ import supermarket from "./supermarket";
 import doctor from "./doctor";
 import trainTrip from "./train-trip";
 import neighbours from "./neighbours";
+import rentingAFlat from "./renting-a-flat";
 
 /** Günlük hayat okumaları, kolaydan zora. Yeni metin eklemek için bu klasörde dosyasını oluşturup buraya ekle. */
 export const DAILY_ARTICLES: Article[] = [
@@ -15,4 +16,5 @@ export const DAILY_ARTICLES: Article[] = [
   doctor,
   trainTrip,
   neighbours,
+  rentingAFlat,
 ];
