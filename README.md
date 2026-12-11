@@ -13,7 +13,8 @@
 | **Kelime** | 7 günlük plandaki 210 kelime + en sık kullanılan 100 kelime (A2+/B1: fiil, isim, sıfat, zarf/bağlaç) + kendi eklediklerin. SM-2 aralıklı tekrar; 3 kart türü (EN→TR, TR→EN yazarak, boşluk doldurma), sesli telaffuz, harf harf fark gösterimi |
 | **En çok kullanılan kelimeler** | **Sözlük:** günlük hayatta en sık kullanılan 539 kelime ve Türkçeleri; isim, fiil, sıfat, zarf, zamir, belirteç/sayı, edat, bağlaç diye ayrılmış, her türde basitten zora sıralı. Arama (Türkçe karaktersiz de çalışır: "kopek" → köpek), tür ve seviye filtresi, telaffuz, **+** ile kelimeyi deftere yazma (kelime destesine de eklenir). **Defterim:** + ile eklenen kelimeler "Kelimelerim" sayfalarına 14 satır × 3 sütun olarak yazılır (İngilizcesi siyah, Türkçesi kırmızı; sayfa dolunca yenisi açılır); çizgili kâğıt görünümlü serbest not sayfaları; **Siyah** / **Kırmızı** kalem (Alt+1 / Alt+2), seçili yazıyı boyama, otomatik kayıt, birden çok sayfa |
 | **Gramer** | 10 konu × 22 alıştırma (çeviri, boşluk doldurma, hatayı düzelt, kelime sıralama). Cevabın kelime kelime karşılaştırılır; konu ilerlemesi ve hatalarına göre odaklı tekrar |
-| **Okuma** | Bilgisayar mühendisliği konulu 14 makale (A2+ → B1+; işletim sistemi, ağ, veritabanı, bulut, algoritma, derleyici, şifreleme, Docker…). Zor kelimeye tıkla → anlamı + desteye ekle. Sorulara kendi cümlenle cevap ver, örnek cevapla karşılaştır, kopyala-yapıştır uyarısı |
+| **Okuma** | Günlük hayattan 11 metin (A2+ → B1+; sabah rutini, kafe, market, doktor, tren yolculuğu, komşular, ev kiralama, iş görüşmesi, misafir ağırlama, uyku, sosyal medya). Mühendislik okumalarıyla aynı özellikler: tıklanabilir zor kelimeler, kendi cümlenle cevaplanan sorular |
+| **Bilgisayar mühendisliği okumaları** | Bilgisayar mühendisliği konulu 14 makale (A2+ → B1+; işletim sistemi, ağ, veritabanı, bulut, algoritma, derleyici, şifreleme, Docker…). Zor kelimeye tıkla → anlamı + desteye ekle. Sorulara kendi cümlenle cevap ver, örnek cevapla karşılaştır, kopyala-yapıştır uyarısı |
 | **Kalıplar** | 12 kategoride ~200 kalıplaşmış ifade (sohbet, fikir belirtme, toplantı, e-posta, iş görüşmesi, teknik konuşma, phrasal verb, deyim…). Türkçesini gör → İngilizcesini yaz; zorlandıkların daha sık gelir, 2 kez üst üste doğru = öğrenildi. İfadeyi kelime destesine ekleyebilirsin |
 | **En sık kalıplar** | get, make, take, do, have, go, come, give, put, keep, look, turn, bring, run, let, say, tell: basit ama her cümlede geçen 17 kelime ve en çok kullanıldıkları ~145 kalıp. Üç soru türü: **Hangisi?** (make mi do mu?), **Doğru biçim** (got, taking, done…), **Çeviri** (TR → EN). Kelime kelime ya da sık karıştırılan gruplar (make/do, say/tell, take/have/get…) hâlinde çalışılır |
 | **Yazma** | "Bugün neler yaptın?" günlüğü (3–5 cümle), "Kendi cümleni kur" (kalıp ya da kelime hedefi), canlı hata kontrolü, **Claude'a sor** butonu, tarihli geçmiş |
@@ -64,7 +65,8 @@ src/
 │  ├─ grammar/          Konu listesi + /grammar/[topic]
 │  ├─ phrases/          Kalıplar + /phrases/practice alıştırması
 │  ├─ common/           En sık kalıplar + /common/practice alıştırması
-│  ├─ reading/          Makale listesi + /reading/[id]
+│  ├─ daily-reading/    Okuma (günlük hayat) listesi + /daily-reading/[id]
+│  ├─ reading/          Bilgisayar mühendisliği okumaları + /reading/[id]
 │  ├─ writing/          Günlük, kendi cümleni kur, geçmiş
 │  ├─ mistakes/         Hata defteri ve hızlı kontrol
 │  └─ settings/         Ayarlar ve yedek
@@ -76,7 +78,7 @@ src/
 │  ├─ phrases/*.ts      Kalıplaşmış ifadeler (kategori başına bir dosya)
 │  ├─ common/*.ts       Sık kelimeler (get, make…) ve kalıpları, karıştırılan gruplar
 │  ├─ grammar/*.ts      Gramer konuları ve alıştırmalar
-│  ├─ reading/*.ts      Makaleler, sözlükçe, sorular
+│  ├─ reading/*.ts      Mühendislik makaleleri, sözlükçe, sorular (reading/daily/: günlük hayat metinleri)
 │  ├─ rules.ts          Hata kontrol kuralları + yazım hataları sözlüğü
 │  ├─ categories.ts     Hata kategorileri (etiket, ipucu, ilgili gramer konusu)
 │  ├─ wordlists.ts      Fiil listeleri (düzensiz fiiller, -s / -ed üretimi)
@@ -130,7 +132,7 @@ Son parametre bir hata kategorisi kimliğidir (`src/content/categories.ts`). Yan
 Yeni konu: `defineTopic(...)` ile yeni bir dosya oluştur ve `src/content/grammar/index.ts` içindeki listeye ekle.
 
 ### Okuma makalesi
-`src/content/reading/` altına mevcut bir makaleyi kopyalayıp düzenle (`id`, `title`, `level`, `paragraphs`, `glossary`, `questions`), sonra `index.ts` içindeki `ARTICLES` listesine ekle. Her sorunun `sample` cevabı, `keywords` listesindeki kelimeleri içermeli (test bunu kontrol eder).
+`src/content/reading/` altına mevcut bir makaleyi kopyalayıp düzenle (`id`, `title`, `level`, `paragraphs`, `glossary`, `questions`), sonra `index.ts` içindeki `ARTICLES` listesine ekle. Günlük hayat metni için `src/content/reading/daily/` klasörünü ve oradaki `DAILY_ARTICLES` listesini kullan (kimlik `daily-` ile başlasın; iki bölümde de benzersiz olmalı). Her sorunun `sample` cevabı, `keywords` listesindeki kelimeleri içermeli (test bunu kontrol eder).
 
 ### Hata kuralı
 `src/content/rules.ts` içindeki `RULES` listesine ekle:
