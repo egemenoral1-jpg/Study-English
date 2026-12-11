@@ -2,6 +2,7 @@ import type { Article } from "../types";
 import morningRoutine from "./morning-routine";
 import atTheCafe from "./at-the-cafe";
 import supermarket from "./supermarket";
+import doctor from "./doctor";
 
 /** Günlük hayat okumaları, kolaydan zora. Yeni metin eklemek için bu klasörde dosyasını oluşturup buraya ekle. */
 export const DAILY_ARTICLES: Article[] = [
@@ -9,4 +10,5 @@ export const DAILY_ARTICLES: Article[] = [
   morningRoutine,
   atTheCafe,
   supermarket,
+  doctor,
 ];
